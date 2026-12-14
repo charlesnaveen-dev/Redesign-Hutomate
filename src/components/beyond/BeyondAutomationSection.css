@@ -1,0 +1,284 @@
+/* =============================================================================
+   Beyond Automation — Minimal Editorial Brand Introduction
+   Shared visual identity, typography, spacing, and circular composition.
+   ============================================================================= */
+
+.beyond-section {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  min-height: 100dvh;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--header-height) + clamp(24px, 4vh, 48px)) var(--gutter-x) clamp(40px, 6vh, 64px);
+  overflow: clip;
+  isolation: isolate;
+}
+
+/* =============================================================================
+   1. WARM-WHITE & SUBTLE LAVENDER-WHITE ATMOSPHERE
+   ============================================================================= */
+
+.beyond-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.beyond-aura {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.beyond-aura--primary {
+  top: 50%;
+  left: 50%;
+  width: min(86vw, 980px);
+  height: min(86vw, 980px);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(230, 223, 248, 0.34) 0%,
+    rgba(241, 237, 251, 0.2) 38%,
+    rgba(250, 249, 246, 0) 72%
+  );
+}
+
+.beyond-aura--secondary {
+  top: -10%;
+  right: -6%;
+  width: 54vw;
+  height: 54vw;
+  max-width: 680px;
+  max-height: 680px;
+  background: radial-gradient(
+    circle at 60% 40%,
+    rgba(214, 204, 244, 0.16) 0%,
+    rgba(250, 249, 246, 0) 70%
+  );
+}
+
+/* =============================================================================
+   2. CIRCULAR COMPOSITION & CENTERED EDITORIAL STATEMENT
+   ============================================================================= */
+
+.beyond-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 780px;
+  min-height: clamp(360px, 64vh, 680px);
+  display: grid;
+  place-items: center;
+}
+
+.beyond-orbital-exit {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.beyond-orbital-svg {
+  width: clamp(330px, min(88vw, 76dvh), 720px);
+  height: clamp(330px, min(88vw, 76dvh), 720px);
+  max-width: none;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.beyond-arc-exit,
+.beyond-arc-group {
+  transform-box: view-box;
+  transform-origin: 400px 400px;
+}
+
+.beyond-arc-exit {
+  will-change: transform, opacity;
+}
+
+.beyond-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.beyond-rest {
+  will-change: opacity;
+}
+
+.beyond-arc-path {
+  vector-effect: non-scaling-stroke;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .beyond-section--idle .beyond-arc-group {
+    animation: beyondArcDrift var(--drift-duration, 24s) ease-in-out infinite alternate;
+  }
+
+  .beyond-section--idle .beyond-arc-group--secondary {
+    animation-delay: -6s;
+  }
+
+  .beyond-section--idle .beyond-arc-group--cradle {
+    animation-delay: -11s;
+  }
+
+  .beyond-section--idle .beyond-arc-group--counter {
+    animation-delay: -4s;
+  }
+
+  .beyond-section--idle .beyond-arc-group--whisper {
+    animation-delay: -15s;
+  }
+}
+
+@keyframes beyondArcDrift {
+  0% {
+    transform: rotate(calc(var(--drift-deg, 2deg) * -1));
+  }
+  100% {
+    transform: rotate(var(--drift-deg, 2deg));
+  }
+}
+
+/* =============================================================================
+   3. EDITORIAL TYPOGRAPHY (ONLY 3 TEXT ELEMENTS)
+   ============================================================================= */
+
+.beyond-content-exit {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+.beyond-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: min(74%, 500px);
+  padding-inline: 12px;
+}
+
+.beyond-eyebrow {
+  font-family: var(--font-body);
+  font-size: clamp(0.6875rem, 0.65rem + 0.14vw, 0.75rem);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  line-height: 1.2;
+  margin-bottom: clamp(16px, 2.2vh, 22px);
+}
+
+.beyond-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.05rem + 2.3vw, 3.125rem);
+  font-weight: 500;
+  line-height: 1.07;
+  letter-spacing: -0.032em;
+  color: var(--color-ink);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.beyond-headline-line {
+  display: block;
+}
+
+.beyond-supporting {
+  margin-top: clamp(18px, 2.5vh, 26px);
+  max-width: 42ch;
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 0.82rem + 0.24vw, 1.03125rem);
+  font-weight: 400;
+  line-height: 1.62;
+  letter-spacing: -0.005em;
+  color: var(--color-ink-secondary);
+  text-wrap: pretty;
+}
+
+/* =============================================================================
+   4. RESPONSIVE ADAPTATIONS (TABLET & MOBILE)
+   ============================================================================= */
+
+@media (max-width: 1023px) {
+  .beyond-stage {
+    min-height: clamp(340px, 58vh, 560px);
+  }
+
+  .beyond-orbital-svg {
+    width: clamp(320px, min(86vw, 66dvh), 580px);
+    height: clamp(320px, min(86vw, 66dvh), 580px);
+  }
+
+  .beyond-content {
+    max-width: min(76%, 430px);
+  }
+}
+
+@media (max-width: 767px) {
+  .beyond-section {
+    padding: calc(var(--header-height) + 20px) 20px 36px;
+  }
+
+  .beyond-stage {
+    min-height: clamp(340px, 64svh, 480px);
+  }
+
+  .beyond-orbital-svg {
+    width: clamp(304px, 90vw, 410px);
+    height: clamp(304px, 90vw, 410px);
+  }
+
+  .beyond-content {
+    max-width: min(78%, 296px);
+    padding-inline: 4px;
+  }
+
+  .beyond-eyebrow {
+    font-size: 0.65625rem;
+    letter-spacing: 0.15em;
+    margin-bottom: 12px;
+  }
+
+  .beyond-headline {
+    font-size: clamp(1.5rem, 6.2vw, 1.875rem);
+    line-height: 1.1;
+    letter-spacing: -0.028em;
+  }
+
+  .beyond-supporting {
+    margin-top: 14px;
+    font-size: 0.84375rem;
+    line-height: 1.56;
+    max-width: 30ch;
+  }
+}
+
+@media (max-width: 374px) {
+  .beyond-orbital-svg {
+    width: 286px;
+    height: 286px;
+  }
+
+  .beyond-content {
+    max-width: 244px;
+  }
+
+  .beyond-headline {
+    font-size: 1.375rem;
+  }
+}

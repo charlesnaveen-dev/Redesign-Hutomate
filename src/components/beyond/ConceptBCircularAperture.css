@@ -1,0 +1,124 @@
+/* =============================================================================
+   Concept B — Circular Aperture Reveal (Refined)
+   GPU-composited feathered circular veil + synchronized core reveal.
+   ============================================================================= */
+
+.concept-b-root {
+  position: relative;
+  width: 100%;
+  height: 215svh;
+  height: 215dvh;
+  background-color: #F5F4F0;
+  overflow-x: clip;
+}
+
+.concept-b-root--in-flow {
+  background-color: transparent;
+}
+
+.concept-b-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.concept-b-hero-layer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  will-change: opacity;
+}
+
+/* GPU-composited feathered warm-white veil & synchronized optical rim */
+.concept-b-optics {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.concept-b-veil {
+  grid-area: 1 / 1;
+  width: 112vmax;
+  height: 112vmax;
+  max-width: none;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    #F5F4F0 0%,
+    #F5F4F0 54%,
+    rgba(243, 241, 248, 0.96) 66%,
+    rgba(245, 244, 240, 0.72) 78%,
+    rgba(245, 244, 240, 0.28) 90%,
+    rgba(245, 244, 240, 0) 100%
+  );
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+.concept-b-aperture-rim {
+  grid-area: 1 / 1;
+  width: 82vmax;
+  height: 82vmax;
+  max-width: none;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+/* Beyond Automation content & arcs revealed strictly inside the veil's solid core */
+.concept-b-aperture-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  will-change: clip-path;
+}
+
+/* Let the veil provide the warm-white base during reveal so there is zero edge seam */
+.concept-b-beyond {
+  height: 100%;
+  background-color: transparent;
+}
+
+/* Reduced motion: standard stacked flow, full visibility, zero mask or sticky trap */
+@media (prefers-reduced-motion: reduce) {
+  .concept-b-root {
+    height: auto;
+  }
+
+  .concept-b-sticky {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .concept-b-optics {
+    display: none;
+  }
+
+  .concept-b-aperture-layer {
+    position: relative;
+    height: auto;
+    pointer-events: auto;
+    clip-path: none;
+    -webkit-clip-path: none;
+  }
+
+  .concept-b-beyond {
+    background-color: #F5F4F0;
+  }
+
+  .concept-b-root--in-flow .concept-b-beyond {
+    background-color: transparent;
+  }
+}

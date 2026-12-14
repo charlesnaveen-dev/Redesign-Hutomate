@@ -1,0 +1,44 @@
+.hutomate-logo-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--color-ink, #171717);
+  user-select: none;
+  line-height: 1;
+}
+
+.hutomate-symbol {
+  width: 16.5px;
+  height: 22px;
+  flex-shrink: 0;
+  color: var(--color-ink, #171717);
+  transform: translateY(1px);
+  transition: transform 240ms var(--ease-editorial);
+}
+
+.hutomate-wordmark {
+  height: 36px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.header-brand:hover .hutomate-symbol {
+  transform: translateY(1px) scale(1.04);
+}
+
+@media (max-width: 767px) {
+  .hutomate-logo-lockup {
+    gap: 8px;
+  }
+
+  .hutomate-symbol {
+    width: 15px;
+    height: 20px;
+  }
+
+  .hutomate-wordmark {
+    height: 32px;
+  }
+}

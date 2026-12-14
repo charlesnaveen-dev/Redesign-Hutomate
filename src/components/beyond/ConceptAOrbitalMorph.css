@@ -1,0 +1,94 @@
+/* =============================================================================
+   Concept A — Orbital Morph Transition
+   Normal-flow hero + Beyond Automation connected by a sticky viewport orbital bridge.
+   ============================================================================= */
+
+.concept-a-root {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-x: clip;
+  background-color: var(--color-bg);
+}
+
+.concept-a-flow {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.concept-a-hero-wrap {
+  position: relative;
+  width: 100%;
+}
+
+/* Yield orbital node transform control to GSAP ScrollTrigger during morph */
+@media (prefers-reduced-motion: no-preference) {
+  .concept-a-hero-wrap .orbital-node {
+    animation: none;
+  }
+}
+
+/* Keep the orbital morph bridge above the hero canvas yet subtle behind settled text */
+.concept-a-bridge-layer {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+  width: 100%;
+}
+
+.concept-a-bridge-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--header-height) + clamp(24px, 4vh, 48px)) var(--gutter-x) clamp(40px, 6vh, 64px);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.concept-a-bridge-stage {
+  width: 100%;
+  max-width: 780px;
+  min-height: clamp(360px, 64vh, 680px);
+  display: grid;
+  place-items: center;
+}
+
+.concept-a-morph-svg {
+  opacity: 0;
+}
+
+.concept-a-beyond {
+  z-index: 2;
+}
+
+@media (max-width: 1023px) {
+  .concept-a-bridge-stage {
+    min-height: clamp(340px, 58vh, 560px);
+  }
+}
+
+@media (max-width: 767px) {
+  .concept-a-bridge-sticky {
+    padding: calc(var(--header-height) + 20px) 20px 36px;
+  }
+
+  .concept-a-bridge-stage {
+    min-height: clamp(340px, 64svh, 480px);
+  }
+}
+
+/* Reduced motion: bypass sticky bridge completely and render static stacked sections */
+@media (prefers-reduced-motion: reduce) {
+  .concept-a-bridge-layer {
+    display: none;
+  }
+}

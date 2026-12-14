@@ -1,0 +1,202 @@
+/* =============================================================================
+   Temporary Development Comparison Switcher for Transition Concepts A & B
+   ============================================================================= */
+
+.transition-compare-stage {
+  position: relative;
+  width: 100%;
+}
+
+.transition-dock-wrap {
+  position: fixed;
+  top: calc(var(--header-height) + 12px);
+  left: var(--gutter-x);
+  right: var(--gutter-x);
+  z-index: 90;
+  pointer-events: none;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.transition-dock {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 5px;
+  border-radius: 9999px;
+  background-color: rgba(250, 249, 246, 0.86);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(23, 23, 23, 0.1);
+  box-shadow:
+    0 10px 30px -8px rgba(23, 23, 23, 0.1),
+    0 2px 6px rgba(23, 23, 23, 0.04);
+}
+
+.transition-tablist {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.transition-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--color-ink-secondary);
+  white-space: nowrap;
+  transition:
+    background-color 180ms var(--ease-editorial),
+    color 180ms var(--ease-editorial),
+    box-shadow 180ms var(--ease-editorial);
+}
+
+.transition-tab:hover {
+  color: var(--color-ink);
+  background-color: rgba(23, 23, 23, 0.05);
+}
+
+.transition-tab.is-selected {
+  background-color: var(--color-ink);
+  color: var(--color-bg);
+  font-weight: 500;
+  box-shadow: 0 2px 10px rgba(23, 23, 23, 0.16);
+}
+
+.transition-tab-badge {
+  font-size: 0.7rem;
+  opacity: 0.7;
+  letter-spacing: 0.02em;
+}
+
+.transition-tab.is-selected .transition-tab-badge {
+  color: var(--color-lavender);
+  opacity: 1;
+}
+
+.transition-tab-badge-short,
+.transition-tab-short {
+  display: none;
+}
+
+.transition-dock-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-left: 6px;
+  border-left: 1px solid rgba(23, 23, 23, 0.1);
+}
+
+.transition-action-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 6px 11px;
+  border-radius: 9999px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.transition-action-btn:hover {
+  color: var(--color-ink);
+  background-color: rgba(23, 23, 23, 0.05);
+}
+
+.transition-restore-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background-color: rgba(250, 249, 246, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(23, 23, 23, 0.12);
+  font-family: var(--font-body);
+  font-size: 0.78125rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  box-shadow: 0 6px 20px rgba(23, 23, 23, 0.08);
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.transition-restore-pill:hover {
+  background-color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+  .transition-dock-wrap {
+    top: calc(var(--header-height) + 6px);
+  }
+
+  .transition-dock {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 4px;
+    overflow: hidden;
+  }
+
+  .transition-tablist {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .transition-tab {
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+    padding: 6px 8px;
+    gap: 5px;
+    font-size: 0.75rem;
+  }
+
+  .transition-tab-badge,
+  .transition-tab-name {
+    display: none;
+  }
+
+  .transition-tab-badge-short,
+  .transition-tab-short {
+    display: inline;
+  }
+
+  .transition-tab-badge-short {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    opacity: 0.72;
+  }
+
+  .transition-tab.is-selected .transition-tab-badge-short {
+    color: var(--color-lavender);
+    opacity: 1;
+  }
+
+  .transition-dock-actions {
+    padding-left: 4px;
+    flex-shrink: 0;
+  }
+
+  .transition-action-btn {
+    padding: 6px 10px;
+  }
+
+  .transition-hide-btn {
+    display: none;
+  }
+}

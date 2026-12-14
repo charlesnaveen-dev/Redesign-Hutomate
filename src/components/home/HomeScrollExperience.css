@@ -1,0 +1,17 @@
+/* =============================================================================
+   Continuous Homepage Stage
+   Shared backdrop transitioning from #F5F4F0 (Beyond Automation) -> #EAE8F0 (Our Capabilities).
+   ============================================================================= */
+
+.home-scroll-stage {
+  position: relative;
+  width: 100%;
+  background-color: #F5F4F0;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-scroll-stage {
+    background-color: #F5F4F0;
+  }
+}

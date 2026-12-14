@@ -1,0 +1,256 @@
+.approach-section {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  padding:
+    calc(var(--header-height) + clamp(52px, 8vh, 92px))
+    var(--gutter-x)
+    clamp(72px, 10vh, 112px);
+  color: var(--color-ink);
+  background-color: transparent;
+}
+
+.approach-inner {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+.approach-header {
+  margin-bottom: clamp(42px, 7vh, 76px);
+}
+
+.approach-eyebrow {
+  margin-bottom: clamp(16px, 2.2vh, 24px);
+  color: #63615b;
+  font-family: var(--font-body);
+  font-size: clamp(0.6875rem, 0.65rem + 0.14vw, 0.75rem);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  will-change: transform, opacity;
+}
+
+.approach-heading {
+  max-width: 1000px;
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 1.7rem + 4.3vw, 5.25rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.approach-heading-clip {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.approach-heading-inner {
+  display: inline-block;
+  will-change: transform, opacity, clip-path;
+}
+
+.approach-journey {
+  position: relative;
+  min-height: clamp(340px, 47vh, 440px);
+}
+
+.approach-connector {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.approach-connector path {
+  stroke: rgba(67, 66, 62, 0.44);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.approach-connector--mobile {
+  display: none;
+}
+
+.approach-stages {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(18px, 3.5vw, 52px);
+  width: 100%;
+  min-height: inherit;
+}
+
+.approach-stage {
+  max-width: 320px;
+  will-change: transform, opacity;
+}
+
+.approach-stage--1 {
+  padding-top: clamp(2px, 1vh, 12px);
+}
+
+.approach-stage--2 {
+  padding-top: clamp(82px, 12vh, 116px);
+}
+
+.approach-stage--3 {
+  padding-top: clamp(24px, 4vh, 42px);
+}
+
+.approach-stage--4 {
+  padding-top: clamp(104px, 15vh, 144px);
+}
+
+.approach-stage-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(10px, 1.5vh, 16px);
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.65vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.96;
+  transition: color 260ms var(--ease-smooth);
+  will-change: transform, opacity;
+}
+
+.approach-stage-number {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  color: #77756e;
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+
+.approach-stage-dash {
+  color: #aaa79f;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.approach-stage-name {
+  display: block;
+  white-space: nowrap;
+}
+
+.approach-stage-description {
+  max-width: 27ch;
+  margin-top: clamp(14px, 2vh, 20px);
+  color: var(--color-ink-secondary);
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 0.82rem + 0.2vw, 1rem);
+  line-height: 1.65;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 1023px) {
+  .approach-stage-title {
+    font-size: clamp(1.75rem, 3.8vw, 2.75rem);
+  }
+
+  .approach-stages {
+    column-gap: 22px;
+  }
+}
+
+@media (max-width: 767px) {
+  .approach-section {
+    min-height: auto;
+    padding: calc(var(--header-height) + 52px) 20px 76px;
+  }
+
+  .approach-header {
+    margin-bottom: 48px;
+  }
+
+  .approach-eyebrow {
+    margin-bottom: 16px;
+  }
+
+  .approach-heading {
+    font-size: clamp(2.55rem, 11vw, 4rem);
+    letter-spacing: -0.045em;
+    line-height: 0.99;
+  }
+
+  .approach-journey {
+    min-height: 0;
+  }
+
+  .approach-connector--desktop {
+    display: none;
+  }
+
+  .approach-connector--mobile {
+    display: block;
+    right: auto;
+    left: 0;
+    width: 50px;
+    height: 100%;
+    min-height: 780px;
+  }
+
+  .approach-stages {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(48px, 10vh, 76px);
+    min-height: 0;
+    padding-left: 58px;
+  }
+
+  .approach-stage,
+  .approach-stage--1,
+  .approach-stage--2,
+  .approach-stage--3,
+  .approach-stage--4 {
+    max-width: 420px;
+    padding-top: 0;
+  }
+
+  .approach-stage-title {
+    gap: 12px;
+    font-size: clamp(2.35rem, 10vw, 3.5rem);
+    letter-spacing: -0.05em;
+  }
+
+  .approach-stage-description {
+    max-width: 36ch;
+    margin-top: 14px;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .approach-eyebrow,
+  .approach-heading-inner,
+  .approach-stage-title,
+  .approach-stage-description,
+  .approach-stage {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}

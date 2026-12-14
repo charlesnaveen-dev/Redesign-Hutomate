@@ -1,0 +1,46 @@
+/* =============================================================================
+   Hutomate Brand & Spatial Design Tokens
+   ============================================================================= */
+
+:root {
+  /* Core Brand Palette */
+  --color-bg: #FAF9F6;
+  --color-bg-soft: #F3F1EE;
+  --color-ink: #171717;
+  --color-ink-secondary: #5B5B60;
+  --color-ink-muted: #777777;
+
+  /* Atmospheric Accents */
+  --color-lavender: #C7B9EE;
+  --color-lavender-soft: rgba(199, 185, 238, 0.28);
+  --color-lavender-glow: rgba(182, 166, 234, 0.36);
+  --color-lavender-line: rgba(145, 130, 198, 0.28);
+
+  /* Muted Green Detail */
+  --color-green-muted: #527B67;
+  --color-green-ring: rgba(82, 123, 103, 0.24);
+
+  /* Surfaces & Hairlines */
+  --color-border-subtle: rgba(23, 23, 23, 0.1);
+  --color-border-hover: rgba(23, 23, 23, 0.24);
+  --color-glass-surface: rgba(250, 249, 246, 0.72);
+  --color-glass-scrolled: rgba(250, 249, 246, 0.88);
+
+  /* Typography */
+  --font-display: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Layout Rhythm */
+  --header-height: 76px;
+  --gutter-x: clamp(24px, 6vw, 96px);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-height: 68px;
+  }
+}

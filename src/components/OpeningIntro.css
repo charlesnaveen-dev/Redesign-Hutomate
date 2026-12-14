@@ -1,0 +1,301 @@
+/* =============================================================================
+   Hutomate Opening Logo Reveal Overlay
+   - Variation 01: Pure black (#000000) + crisp white 7-dot logo & wordmark
+   - Variation 02: Deep charcoal (#101114) + restrained atmospheric glow & sweep
+   ============================================================================= */
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  will-change: opacity;
+}
+
+/* Subtle warm-white & soft lavender atmospheric light blooming behind logo */
+.intro-portal-light {
+  position: absolute;
+  width: min(760px, 94vw);
+  height: min(560px, 76vh);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 60% 56% at 50% 50%,
+    rgba(250, 249, 246, 0.96) 0%,
+    rgba(232, 224, 250, 0.74) 36%,
+    rgba(199, 185, 238, 0.34) 60%,
+    transparent 78%
+  );
+  filter: blur(38px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Soft warm-white & lavender transition veil bridging dark intro into bright sky */
+.intro-light-wash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 90% 80% at 52% 48%,
+    rgba(250, 249, 246, 0.94) 0%,
+    rgba(241, 236, 250, 0.84) 55%,
+    rgba(250, 249, 246, 0.92) 100%
+  );
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* Variation 01 — Pure Black */
+.intro-overlay--01 {
+  background-color: #000000;
+}
+
+/* Variation 02 — Deep Charcoal with Restrained Atmospheric Depth */
+.intro-overlay--02 {
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 48%,
+    #16171B 0%,
+    #0E0F12 58%,
+    #08080A 100%
+  );
+}
+
+.intro-ambient-light {
+  position: absolute;
+  width: min(760px, 92vw);
+  height: min(460px, 60vh);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 60% 55% at 50% 50%,
+    rgba(214, 206, 240, 0.16) 0%,
+    rgba(195, 185, 228, 0.06) 46%,
+    transparent 74%
+  );
+  filter: blur(36px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.intro-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    transparent 48%,
+    rgba(0, 0, 0, 0.45) 100%
+  );
+  pointer-events: none;
+}
+
+.intro-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 24px;
+}
+
+.intro-symbol-glow {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  left: -34px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(205, 195, 236, 0.1) 44%,
+    transparent 72%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Locked Proportional Brand Lockup */
+.intro-lockup {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  line-height: 1;
+  will-change: transform, opacity;
+}
+
+.intro-symbol {
+  width: 28px;
+  height: 37.6px;
+  flex-shrink: 0;
+  transform: translateY(1.5px);
+  overflow: visible;
+  will-change: transform;
+}
+
+.intro-dot {
+  will-change: transform, opacity;
+}
+
+.intro-wordmark-wrap {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  will-change: transform, opacity, clip-path;
+}
+
+.intro-wordmark {
+  height: 61px;
+  width: auto;
+  aspect-ratio: 487 / 146;
+  display: block;
+  object-fit: contain;
+  /* Converts official #171717 PNG cleanly to pure #FFFFFF preserving alpha & proportions */
+  filter: brightness(0) invert(1);
+}
+
+/* Subtle Feathered Light Sweep (Variation 02 only — zero rectangular artifact) */
+.intro-light-sweep {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 210px;
+  height: 110px;
+  margin-top: -55px;
+  margin-left: -105px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 52% 50% at 50% 50%,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(214, 204, 246, 0.14) 42%,
+    transparent 74%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 640px) {
+  .intro-lockup {
+    gap: 11px;
+  }
+
+  .intro-symbol {
+    width: 21px;
+    height: 28.2px;
+    transform: translateY(1px);
+  }
+
+  .intro-wordmark {
+    height: 46px;
+  }
+
+  .intro-symbol-glow {
+    width: 84px;
+    height: 84px;
+    left: -24px;
+  }
+}
+
+/* =============================================================================
+   Temporary Development-Only Variation Switcher (Omitted in non-local prod)
+   ============================================================================= */
+
+.dev-intro-switcher {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100vw - 24px);
+  padding: 5px;
+  border-radius: 9999px;
+  background-color: rgba(20, 20, 24, 0.82);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  color: rgba(255, 255, 255, 0.78);
+  font-family: var(--font-body);
+}
+
+.dev-intro-badge {
+  padding-inline: 10px 6px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+}
+
+.dev-intro-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.dev-intro-tab {
+  min-height: 32px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.dev-intro-tab:hover {
+  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.dev-intro-tab.is-active {
+  background-color: #FFFFFF;
+  color: #171717;
+}
+
+.dev-intro-replay {
+  min-height: 32px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #C7B9EE;
+  white-space: nowrap;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.dev-intro-replay:hover {
+  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 640px) {
+  .dev-intro-switcher {
+    bottom: auto;
+    top: calc(var(--header-height) + 8px);
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .dev-intro-badge {
+    display: none;
+  }
+
+  .dev-intro-tab {
+    padding: 6px 10px;
+    font-size: 0.71875rem;
+  }
+
+  .dev-intro-replay {
+    padding: 6px 10px;
+    font-size: 0.71875rem;
+  }
+}
