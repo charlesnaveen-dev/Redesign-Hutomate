@@ -5,10 +5,12 @@ import HeroComparisonPreview from './components/variations/HeroComparisonPreview
 import HomeScrollExperience from './components/home/HomeScrollExperience';
 import TransitionComparisonPreview from './components/beyond/TransitionComparisonPreview';
 import IndustriesPage from './pages/IndustriesPage';
+import CapabilitiesPage from './pages/capabilities/CapabilitiesPage';
 
 const KNOWN_PATHS = new Set([
   '/',
   '/solutions',
+  '/capabilities',
   '/use-cases',
   '/industries',
   '/about',
@@ -44,8 +46,14 @@ export default function App() {
     currentPath === '/transitions' ||
     currentPath === '/transition-a' ||
     currentPath === '/transition-b';
+  const isCapabilitiesRoute =
+    currentPath === '/solutions' || currentPath === '/capabilities';
+
   const isIndustriesRoute = currentPath === '/industries';
-  const isComparisonRoute = isHeroVariationsRoute || isTransitionComparisonRoute;
+  const isComparisonRoute =
+    isHeroVariationsRoute ||
+    isTransitionComparisonRoute ||
+    isCapabilitiesRoute;
 
   const [introVariation] = useState(getIntroVariation);
   const [showIntro, setShowIntro] = useState(() => !isComparisonRoute);
@@ -92,6 +100,8 @@ export default function App() {
             currentPath={currentPath}
             onNavigate={handleNavigate}
           />
+        ) : isCapabilitiesRoute ? (
+          <CapabilitiesPage onNavigate={handleNavigate} />
         ) : isHeroVariationsRoute ? (
           <HeroComparisonPreview onNavigate={handleNavigate} />
         ) : isIndustriesRoute ? (

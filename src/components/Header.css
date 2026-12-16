@@ -150,6 +150,68 @@ html.nav-menu-open {
   opacity: 1;
 }
 
+/* Dark Atmospheric Capabilities Header Tone (scoped strictly to Capabilities page) */
+.site-header[data-nav-tone='capabilities-dark'] .header-capsule {
+  background: linear-gradient(
+    135deg,
+    rgba(8, 13, 37, 0.74) 0%,
+    rgba(3, 4, 11, 0.82) 100%
+  );
+  border-color: rgba(245, 245, 250, 0.16);
+  box-shadow:
+    0 12px 32px rgba(3, 4, 11, 0.48),
+    inset 0 1px 0 rgba(245, 245, 250, 0.09);
+}
+
+.site-header[data-nav-tone='capabilities-dark'] .header-capsule .hutomate-logo-lockup,
+.site-header[data-nav-tone='capabilities-dark'] .header-capsule .hutomate-symbol {
+  color: #f5f5fa;
+}
+
+.site-header[data-nav-tone='capabilities-dark'] .header-capsule .hutomate-wordmark {
+  filter: brightness(0) invert(1);
+}
+
+.site-header[data-nav-tone='capabilities-dark'] .nav-link {
+  color: #aab0c7;
+}
+
+.site-header[data-nav-tone='capabilities-dark'] .nav-link:hover,
+.site-header[data-nav-tone='capabilities-dark'] .nav-link.is-active {
+  color: #f5f5fa;
+}
+
+.site-header[data-nav-tone='capabilities-dark'] .nav-link::after {
+  background-color: #f5f5fa;
+}
+
+.site-header[data-nav-tone='capabilities-dark'] .header-cta {
+  background-color: #f5f5fa;
+  color: #03040b;
+  box-shadow: 0 4px 16px rgba(3, 4, 11, 0.36);
+}
+
+.site-header[data-nav-tone='capabilities-dark'] .header-cta:hover {
+  background-color: #ffffff;
+  box-shadow:
+    0 8px 22px rgba(3, 4, 11, 0.52),
+    0 0 0 3px rgba(67, 53, 160, 0.36);
+}
+
+.site-header[data-nav-tone='capabilities-dark'] .mobile-menu-trigger {
+  background-color: rgba(245, 245, 250, 0.1);
+  border-color: rgba(245, 245, 250, 0.22);
+}
+
+.site-header[data-nav-tone='capabilities-dark'] .mobile-menu-trigger:hover {
+  background-color: rgba(245, 245, 250, 0.18);
+  border-color: rgba(245, 245, 250, 0.4);
+}
+
+.site-header[data-nav-tone='capabilities-dark'] .menu-bar {
+  background-color: #f5f5fa;
+}
+
 /* Brand Lockup */
 .header-brand {
   display: inline-flex;

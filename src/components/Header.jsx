@@ -4,7 +4,7 @@ import './Header.css';
 
 const NAV_ITEMS = [
   { label: 'Home', href: '/', scrollId: 'home' },
-  { label: 'Capabilities', href: '/solutions', scrollId: 'our-capabilities' },
+  { label: 'Capabilities', href: '/solutions' },
   { label: 'Industries', href: '/industries' },
   { label: 'Contact', href: '/contact', scrollId: 'contact' },
 ];
@@ -59,6 +59,12 @@ export default function Header({ currentPath = '/', onNavigate, embedded = false
           setIsHidden(false);
           accumDeltaRef.current = 0;
         }
+      }
+
+      if (currentPath === '/solutions' || currentPath === '/capabilities') {
+        setNavTone('capabilities-dark');
+        setActiveSection(null);
+        return;
       }
 
       // Detect active section & glass tint from current viewport position
@@ -214,6 +220,12 @@ export default function Header({ currentPath = '/', onNavigate, embedded = false
   const isNavItemActive = (item) => {
     if (currentPath === '/' && activeSection) {
       return activeSection === item.scrollId;
+    }
+    if (
+      item.href === '/solutions' &&
+      (currentPath === '/capabilities')
+    ) {
+      return true;
     }
     return currentPath === item.href;
   };

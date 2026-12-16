@@ -4,17 +4,30 @@
 
 :root {
   /* Core Brand Palette */
-  --color-bg: #FAF9F6;
-  --color-bg-soft: #F3F1EE;
-  --color-ink: #171717;
-  --color-ink-secondary: #5B5B60;
-  --color-ink-muted: #777777;
+  --color-bg: #F3EFFB;
+  --color-bg-soft: #EFEBF9;
+  --color-ink: #131126;
+  --color-ink-secondary: #45415E;
+  --color-ink-muted: #5B5578;
+
+  /* Hybrid Lavender & Dark Indigo Cinematic Tokens */
+  --color-bg-lavender: #F3EFFB;
+  --color-bg-lavender-soft: #EFEBF9;
+  --color-dark-obsidian: #06091A;
+  --color-dark-indigo: #070A1C;
+  --color-dark-blue-glow: #263C9B;
+  --color-dark-violet-glow: #4335A0;
+  --color-dark-ink: #F5F5FA;
+  --color-dark-ink-secondary: #B4B9D4;
 
   /* Atmospheric Accents */
   --color-lavender: #C7B9EE;
-  --color-lavender-soft: rgba(199, 185, 238, 0.28);
-  --color-lavender-glow: rgba(182, 166, 234, 0.36);
-  --color-lavender-line: rgba(145, 130, 198, 0.28);
+  --color-lavender-soft: rgba(168, 154, 240, 0.28);
+  --color-lavender-glow: rgba(155, 138, 238, 0.34);
+  --color-lavender-line: rgba(111, 95, 210, 0.36);
+
+  /* Color Interpolation Progressive Enhancement */
+  --in-oklab: ;
 
   /* Muted Green Detail */
   --color-green-muted: #527B67;
@@ -37,6 +50,12 @@
   /* Motion */
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
 }
 
 @media (max-width: 767px) {

@@ -1,17 +1,387 @@
 /* =============================================================================
-   Continuous Homepage Stage
-   Shared backdrop transitioning from #F5F4F0 (Beyond Automation) -> #EAE8F0 (Our Capabilities).
+   Continuous Hybrid Lavender Homepage Stage
+   Rhythmic transitions across:
+   Hero & Beyond Automation (#F3EFFB)
+   -> Our Capabilities (#070A1C, Dark Cinematic)
+   -> Our Approach (#EFEBF9, Light Lavender-Periwinkle)
+   -> Industries (#06091A, Dark Cinematic)
    ============================================================================= */
 
 .home-scroll-stage {
   position: relative;
   width: 100%;
-  background-color: #F5F4F0;
+  background-color: #F3EFFB;
   overflow-x: clip;
 }
 
+.home-band {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+}
+
+/* =============================================================================
+   1. SELECTIVE DARK CINEMATIC BAND 1 — OUR CAPABILITIES (#070A1C)
+   ============================================================================= */
+
+.home-band--capabilities-dark {
+  color: var(--color-dark-ink);
+}
+
+.home-dark-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
+}
+
+.home-dark-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+}
+
+.home-dark-glow--blue {
+  bottom: -18%;
+  left: -8%;
+  width: 58vw;
+  height: 52vh;
+  background: radial-gradient(
+    ellipse 64% 58% at 38% 68%,
+    rgba(38, 60, 155, 0.44) 0%,
+    rgba(38, 60, 155, 0.12) 56%,
+    transparent 80%
+  );
+}
+
+.home-dark-glow--violet {
+  top: -12%;
+  right: -8%;
+  width: 56vw;
+  height: 56vh;
+  background: radial-gradient(
+    ellipse 62% 56% at 68% 34%,
+    rgba(67, 53, 160, 0.42) 0%,
+    rgba(92, 76, 214, 0.14) 52%,
+    transparent 78%
+  );
+}
+
+/* Restrained horizontal architectural contour whisper linking to Capabilities page */
+.home-dark-contour-lines {
+  position: absolute;
+  inset: 0;
+  opacity: 0.24;
+  background:
+    radial-gradient(
+      ellipse 120% 24% at 50% 88%,
+      transparent 68%,
+      rgba(137, 132, 199, 0.22) 69%,
+      transparent 70.5%
+    ),
+    radial-gradient(
+      ellipse 135% 34% at 50% 94%,
+      transparent 68%,
+      rgba(63, 90, 224, 0.2) 69%,
+      transparent 70.5%
+    );
+}
+
+.home-scroll-stage .capabilities-section {
+  position: relative;
+  z-index: 1;
+  color: var(--color-dark-ink);
+  background-color: transparent;
+}
+
+.home-scroll-stage .capabilities-eyebrow {
+  color: #b0b5cf;
+}
+
+.home-scroll-stage .capabilities-heading {
+  color: var(--color-dark-ink);
+}
+
+.home-scroll-stage .capabilities-supporting {
+  color: var(--color-dark-ink-secondary);
+}
+
+.home-scroll-stage .capabilities-list {
+  border-bottom-color: rgba(245, 245, 250, 0.14);
+}
+
+.home-scroll-stage .capability-rule {
+  background: linear-gradient(
+    90deg var(--in-oklab),
+    rgba(137, 132, 199, 0.34) 0%,
+    rgba(245, 245, 250, 0.16) 55%,
+    rgba(137, 132, 199, 0.1) 100%
+  );
+}
+
+.home-scroll-stage .capability-title {
+  color: var(--color-dark-ink);
+}
+
+.home-scroll-stage .capability-description {
+  color: var(--color-dark-ink-secondary);
+}
+
+.home-scroll-stage .capability-toggle:focus-visible {
+  outline: 2px solid var(--color-dark-ink);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .home-scroll-stage .capability-toggle:hover .capability-title {
+    color: #d8d1ff;
+  }
+
+  .home-scroll-stage .capability-row:hover .capability-rule {
+    background: linear-gradient(
+      90deg var(--in-oklab),
+      #3f5ae0 0%,
+      #7864ea 52%,
+      rgba(245, 245, 250, 0.55) 100%
+    );
+  }
+}
+
+/* =============================================================================
+   2. LIGHT LAVENDER CONTENT BAND — OUR APPROACH (#EFEBF9)
+   ============================================================================= */
+
+.home-band--approach-light {
+  color: var(--color-ink);
+  background: linear-gradient(
+    168deg var(--in-oklab),
+    rgba(245, 242, 253, 0.85) 0%,
+    rgba(239, 235, 249, 0.72) 54%,
+    rgba(229, 233, 251, 0.82) 100%
+  );
+}
+
+.home-light-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
+}
+
+.home-light-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(68px);
+}
+
+.home-light-glow--lavender {
+  top: -14%;
+  left: -10%;
+  width: 54vw;
+  height: 46vh;
+  background: radial-gradient(
+    circle at 45% 45%,
+    rgba(195, 180, 246, 0.36) 0%,
+    rgba(218, 210, 248, 0.12) 55%,
+    transparent 80%
+  );
+}
+
+.home-light-glow--periwinkle {
+  bottom: -16%;
+  right: -8%;
+  width: 56vw;
+  height: 48vh;
+  background: radial-gradient(
+    circle at 60% 60%,
+    rgba(155, 174, 248, 0.28) 0%,
+    rgba(194, 184, 245, 0.14) 52%,
+    transparent 80%
+  );
+}
+
+.home-scroll-stage .approach-section {
+  position: relative;
+  z-index: 1;
+  color: var(--color-ink);
+}
+
+.home-scroll-stage .approach-eyebrow {
+  color: var(--color-ink-muted);
+}
+
+.home-scroll-stage .approach-heading {
+  color: var(--color-ink);
+}
+
+.home-scroll-stage .approach-connector path {
+  stroke: #6f5fd2;
+  stroke-opacity: 0.56;
+  stroke-width: 1.35;
+  filter: drop-shadow(0 0 8px rgba(111, 95, 210, 0.22));
+}
+
+.home-scroll-stage .approach-stage-title {
+  color: #15122b;
+}
+
+.home-scroll-stage .approach-stage-number {
+  color: #5c4ec4;
+}
+
+.home-scroll-stage .approach-stage-dash {
+  color: #9e96cc;
+}
+
+.home-scroll-stage .approach-stage-description {
+  color: var(--color-ink-secondary);
+}
+
+/* =============================================================================
+   3. SELECTIVE DARK CINEMATIC BAND 2 — INDUSTRIES (#06091A)
+   ============================================================================= */
+
+.home-band--industries-dark {
+  color: var(--color-dark-ink);
+}
+
+.home-dark-glow--ind-blue {
+  top: 6%;
+  left: 14%;
+  width: 52vw;
+  height: 46vh;
+  background: radial-gradient(
+    ellipse 64% 58% at 50% 50%,
+    rgba(38, 60, 155, 0.34) 0%,
+    rgba(38, 60, 155, 0.08) 58%,
+    transparent 80%
+  );
+}
+
+.home-dark-glow--ind-violet {
+  bottom: -14%;
+  right: 8%;
+  width: 60vw;
+  height: 52vh;
+  background: radial-gradient(
+    ellipse 66% 56% at 56% 58%,
+    rgba(67, 53, 160, 0.38) 0%,
+    rgba(98, 82, 214, 0.12) 55%,
+    transparent 80%
+  );
+}
+
+.home-scroll-stage .industries-section {
+  position: relative;
+  z-index: 1;
+  color: var(--color-dark-ink);
+  background-color: transparent;
+}
+
+.home-scroll-stage .industries-eyebrow {
+  color: #b0b5cf;
+}
+
+.home-scroll-stage .industries-heading {
+  color: var(--color-dark-ink);
+}
+
+.home-scroll-stage .industries-supporting {
+  color: var(--color-dark-ink-secondary);
+}
+
+.home-scroll-stage .industries-showcase {
+  border-top-color: rgba(214, 206, 250, 0.16);
+}
+
+.home-scroll-stage .industries-showcase-heading {
+  color: #a8aed0;
+}
+
+.home-scroll-stage .industries-gallery {
+  background: linear-gradient(
+    145deg var(--in-oklab),
+    rgba(16, 21, 56, 0.86) 0%,
+    rgba(10, 13, 36, 0.94) 55%,
+    rgba(22, 18, 58, 0.88) 100%
+  );
+  border: 1px solid rgba(186, 174, 245, 0.18);
+  box-shadow:
+    0 28px 64px -24px rgba(2, 3, 10, 0.72),
+    inset 0 1px 0 rgba(226, 220, 255, 0.1);
+}
+
+.home-scroll-stage .industries-gallery-viewport:focus-visible {
+  outline: 2px solid rgba(245, 245, 250, 0.84);
+}
+
+.home-scroll-stage .industries-image-frame {
+  background-color: #141936;
+  border: 1px solid rgba(210, 204, 248, 0.1);
+}
+
+.home-scroll-stage .industries-label {
+  border-color: rgba(216, 208, 252, 0.26);
+  background-color: rgba(11, 14, 38, 0.82);
+  color: var(--color-dark-ink);
+}
+
+.home-scroll-stage .industries-gallery-progress {
+  background-color: rgba(214, 208, 248, 0.16);
+}
+
+.home-scroll-stage .industries-gallery-progress span {
+  background: linear-gradient(90deg, #5e78eb 0%, #9a88f2 100%);
+}
+
+/* =============================================================================
+   4. REDUCED MOTION FALLBACKS
+   ============================================================================= */
+
 @media (prefers-reduced-motion: reduce) {
   .home-scroll-stage {
-    background-color: #F5F4F0;
+    background-color: #F3EFFB;
+  }
+
+  .home-band--capabilities-dark {
+    background-color: #070A1C;
+  }
+
+  .home-band--approach-light {
+    background-color: #EFEBF9;
+  }
+
+  .home-band--industries-dark {
+    background-color: #06091A;
   }
 }

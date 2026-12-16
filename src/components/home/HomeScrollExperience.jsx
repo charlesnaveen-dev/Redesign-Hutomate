@@ -26,14 +26,12 @@ const ORBITAL_EXIT_ARC_MOTION = [
 ];
 
 /**
- * Continuous Homepage Scroll Experience:
- * Hero -> Beyond Automation (#F5F4F0) -> Our Capabilities (#EAE8F0) -> Our Approach -> Industries
- *
- * Beyond Automation -> Our Capabilities combines:
- * - Soft continuous background colour morph (#F5F4F0 -> #EAE8F0)
- * - Controlled scattered typography from selected words in Beyond Automation
- * - Expanding, counter-orbiting circular arcs surrounding the drifting words
- * - Sequential staggered reveal for Our Capabilities eyebrow, heading, supporting copy, & 6 rows
+ * Continuous Hybrid Lavender Homepage Scroll Experience:
+ * Hero (Lavender Planetary)
+ * -> Beyond Automation (#F3EFFB, Light Lavender-Alabaster)
+ * -> Our Capabilities (#070A1C, Deep Midnight Indigo Cinematic)
+ * -> Our Approach (#EFEBF9, Light Lavender-Periwinkle)
+ * -> Industries (#06091A, Deep Obsidian-Indigo Cinematic)
  */
 export default function HomeScrollExperience({ onNavigate, introControlled = false }) {
   const stageRef = useRef(null);
@@ -103,40 +101,31 @@ export default function HomeScrollExperience({ onNavigate, introControlled = fal
       const restWords = beyondScatterRestRefs.current.filter(Boolean);
       const scatterWords = beyondScatterWordRefs.current;
 
-      gsap.set(stageEl, { backgroundColor: '#F5F4F0' });
+      gsap.set(stageEl, { backgroundColor: '#F3EFFB' });
 
+      // 1. Beyond Automation -> Our Capabilities (Light Lavender -> Deep Indigo Dark Cinematic)
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: capabilitiesEl,
-          start: 'top bottom',
-          end: 'top 5%',
-          scrub: 0.4,
+          start: 'top 98%',
+          end: 'top 52%',
+          scrub: 0.35,
           invalidateOnRefresh: true,
         },
       });
 
-      // 1. Hand off settled Beyond Automation veil cleanly at #F5F4F0 (Hero already opacity: 0)
       if (opticsEl) {
-        tl.to(
-          opticsEl,
-          {
-            opacity: 0,
-            duration: 0.08,
-            ease: 'none',
-          },
-          0
-        );
+        tl.to(opticsEl, { opacity: 0, duration: 0.1, ease: 'none' }, 0);
       }
 
-      // 2. Smooth progressive background colour morph: #F5F4F0 -> #EAE8F0
       tl.to(
         stageEl,
         {
-          backgroundColor: '#EAE8F0',
+          backgroundColor: '#070A1C',
           duration: 0.56,
           ease: 'sine.inOut',
         },
-        0.06
+        0.04
       );
 
       if (atmosphereEl) {
@@ -144,14 +133,13 @@ export default function HomeScrollExperience({ onNavigate, introControlled = fal
           atmosphereEl,
           {
             opacity: 0,
-            duration: 0.36,
+            duration: 0.34,
             ease: 'sine.out',
           },
           0.02
         );
       }
 
-      // 3. Connector phrases soften away cleanly before anchor words disperse
       if (restWords.length) {
         tl.to(
           restWords,
@@ -165,7 +153,6 @@ export default function HomeScrollExperience({ onNavigate, introControlled = fal
         );
       }
 
-      // 4. Curated words separate and drift outward along intentional editorial vectors
       SCATTER_VECTORS.forEach(({ key, x, y, mobileScale, delay }) => {
         const wordEl = scatterWords[key];
         if (!wordEl) return;
@@ -194,7 +181,6 @@ export default function HomeScrollExperience({ onNavigate, introControlled = fal
         );
       });
 
-      // Subtle overall lift on content container so words stay comfortably framed while exiting
       if (contentExitEl) {
         tl.to(
           contentExitEl,
@@ -207,7 +193,6 @@ export default function HomeScrollExperience({ onNavigate, introControlled = fal
         );
       }
 
-      // 5. Thin orbital arcs expand and move outward around the scattered words before fading
       arcExits.forEach((arcEl, idx) => {
         const motion = ORBITAL_EXIT_ARC_MOTION[idx] || ORBITAL_EXIT_ARC_MOTION[0];
         tl.to(
@@ -244,7 +229,7 @@ export default function HomeScrollExperience({ onNavigate, introControlled = fal
         );
       }
 
-      // 6. Our Capabilities Header Entrance (Eyebrow -> Heading -> Supporting text)
+      // 2. Our Capabilities Header Entrance (Light Ink on Deep Indigo)
       const headingTargets = [eyebrowEl, headingEl, supportingEl].filter(Boolean);
       if (headingTargets.length) {
         gsap.set(headingTargets, {
@@ -256,8 +241,8 @@ export default function HomeScrollExperience({ onNavigate, introControlled = fal
         const headingTimeline = gsap.timeline({
           scrollTrigger: {
             trigger: capabilitiesEl,
-            start: 'top 92%',
-            end: isMobile ? 'top 36%' : 'top 46%',
+            start: 'top 76%',
+            end: isMobile ? 'top 32%' : 'top 38%',
             scrub: 0.45,
             invalidateOnRefresh: true,
           },
@@ -300,7 +285,7 @@ export default function HomeScrollExperience({ onNavigate, introControlled = fal
         }
       }
 
-      // 7. Progressive Staggered Reveal for the Six Approved Capability Categories
+      // 3. Progressive Staggered Reveal for the Six Capability Categories
       itemTexts.forEach((textEl, index) => {
         if (!textEl) return;
 
@@ -344,27 +329,27 @@ export default function HomeScrollExperience({ onNavigate, introControlled = fal
         );
       });
 
-      // 8. Capabilities-to-Approach background handoff stays in the shared stage.
+      // 4. Our Capabilities (Dark) -> Our Approach (Light Lavender-Periwinkle)
       gsap.timeline({
         scrollTrigger: {
           trigger: approachEl,
-          start: 'top bottom',
-          end: 'top 8%',
-          scrub: 0.55,
+          start: 'top 82%',
+          end: 'top 44%',
+          scrub: 0.45,
           invalidateOnRefresh: true,
         },
-      }).fromTo(
+      }).to(
         stageEl,
-        { backgroundColor: '#EAE8F0' },
         {
-          backgroundColor: '#F5F4F0',
+          backgroundColor: '#EFEBF9',
           duration: 1,
           ease: 'sine.inOut',
+          immediateRender: false,
         },
         0
       );
 
-      // 9. Editorial reveal and the single scroll-drawn connector.
+      // 5. Our Approach Editorial Reveal & Scroll-Drawn Connector
       gsap.set([approachEyebrowEl, approachHeadingEl].filter(Boolean), {
         opacity: 0,
         yPercent: 70,
@@ -464,6 +449,27 @@ export default function HomeScrollExperience({ onNavigate, introControlled = fal
         }
       });
 
+      // 6. Our Approach (Light Lavender) -> Industries (Dark Cinematic Closing Band)
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: industriesEl,
+          start: 'top 84%',
+          end: 'top 46%',
+          scrub: 0.45,
+          invalidateOnRefresh: true,
+        },
+      }).to(
+        stageEl,
+        {
+          backgroundColor: '#06091A',
+          duration: 1,
+          ease: 'sine.inOut',
+          immediateRender: false,
+        },
+        0
+      );
+
+      // 7. Industries Reveal
       const industriesRevealTargets = [
         industriesEyebrowEl,
         industriesHeadingEl,
@@ -487,7 +493,7 @@ export default function HomeScrollExperience({ onNavigate, introControlled = fal
       const industriesTimeline = gsap.timeline({
         scrollTrigger: {
           trigger: industriesEl,
-          start: 'top 84%',
+          start: 'top 72%',
           end: 'top 22%',
           scrub: 0.45,
           invalidateOnRefresh: true,
@@ -578,33 +584,58 @@ export default function HomeScrollExperience({ onNavigate, introControlled = fal
         embeddedInFlow
       />
 
-      <OurCapabilitiesSection
-        sectionRef={capabilitiesSectionRef}
-        eyebrowRef={capEyebrowRef}
-        headingRef={capHeadingRef}
-        supportingRef={capSupportingRef}
-        itemTextRefs={capItemTextRefs}
-        itemRuleRefs={capItemRuleRefs}
-        onDescriptionTransitionEnd={() => ScrollTrigger.refresh()}
-      />
+      {/* Selective Dark Cinematic Band 1: Our Capabilities */}
+      <div className="home-band home-band--capabilities-dark">
+        <div className="home-dark-atmosphere" aria-hidden="true">
+          <div className="home-dark-glow home-dark-glow--blue" />
+          <div className="home-dark-glow home-dark-glow--violet" />
+          <div className="home-dark-contour-lines" />
+        </div>
 
-      <OurApproachSection
-        sectionRef={approachSectionRef}
-        eyebrowRef={approachEyebrowRef}
-        headingRef={approachHeadingRef}
-        linePathRefs={approachLinePathRefs}
-        stageTitleRefs={approachStageTitleRefs}
-        stageDescriptionRefs={approachStageDescriptionRefs}
-      />
+        <OurCapabilitiesSection
+          sectionRef={capabilitiesSectionRef}
+          eyebrowRef={capEyebrowRef}
+          headingRef={capHeadingRef}
+          supportingRef={capSupportingRef}
+          itemTextRefs={capItemTextRefs}
+          itemRuleRefs={capItemRuleRefs}
+          onDescriptionTransitionEnd={() => ScrollTrigger.refresh()}
+        />
+      </div>
 
-      <IndustriesSection
-        sectionRef={industriesSectionRef}
-        eyebrowRef={industriesEyebrowRef}
-        headingRef={industriesHeadingRef}
-        supportingRef={industriesSupportingRef}
-        showcaseHeadingRef={industriesShowcaseHeadingRef}
-        itemRefs={industriesItemRefs}
-      />
+      {/* Light Lavender Content Band: Our Approach */}
+      <div className="home-band home-band--approach-light">
+        <div className="home-light-atmosphere" aria-hidden="true">
+          <div className="home-light-glow home-light-glow--lavender" />
+          <div className="home-light-glow home-light-glow--periwinkle" />
+        </div>
+
+        <OurApproachSection
+          sectionRef={approachSectionRef}
+          eyebrowRef={approachEyebrowRef}
+          headingRef={approachHeadingRef}
+          linePathRefs={approachLinePathRefs}
+          stageTitleRefs={approachStageTitleRefs}
+          stageDescriptionRefs={approachStageDescriptionRefs}
+        />
+      </div>
+
+      {/* Selective Dark Cinematic Band 2: Industries */}
+      <div className="home-band home-band--industries-dark">
+        <div className="home-dark-atmosphere" aria-hidden="true">
+          <div className="home-dark-glow home-dark-glow--ind-blue" />
+          <div className="home-dark-glow home-dark-glow--ind-violet" />
+        </div>
+
+        <IndustriesSection
+          sectionRef={industriesSectionRef}
+          eyebrowRef={industriesEyebrowRef}
+          headingRef={industriesHeadingRef}
+          supportingRef={industriesSupportingRef}
+          showcaseHeadingRef={industriesShowcaseHeadingRef}
+          itemRefs={industriesItemRefs}
+        />
+      </div>
     </div>
   );
 }

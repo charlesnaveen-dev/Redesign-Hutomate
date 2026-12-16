@@ -33,6 +33,7 @@ export default function ConceptBCircularAperture({
 }) {
   const rootRef = useRef(null);
   const heroLayerRef = useRef(null);
+  const heroScrollProgressRef = useRef(0);
   const veilRef = useRef(null);
   const apertureRimRef = useRef(null);
   const apertureLayerRef = useRef(null);
@@ -98,6 +99,7 @@ export default function ConceptBCircularAperture({
           scrub: 0.35,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
+            heroScrollProgressRef.current = self.progress;
             // Keep Hero CTAs interactive while Hero is unobstructed
             apertureLayerEl.style.pointerEvents = self.progress > 0.5 ? 'auto' : 'none';
 
@@ -281,7 +283,11 @@ export default function ConceptBCircularAperture({
       <div className="concept-b-sticky">
         {/* Layer 1: Intact Hero */}
         <div ref={heroLayerRef} className="concept-b-hero-layer">
-          <HeroSection onNavigate={onNavigate} introControlled={introControlled} />
+          <HeroSection
+            onNavigate={onNavigate}
+            introControlled={introControlled}
+            scrollProgressRef={heroScrollProgressRef}
+          />
         </div>
 
         {/* Layer 2: GPU-composited feathered circular veil + synchronized hairline optical rim */}
@@ -294,13 +300,19 @@ export default function ConceptBCircularAperture({
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
+            <defs>
+              <linearGradient id="concept-b-rim-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#6D5CD2" stopOpacity="0.62" />
+                <stop offset="50%" stopColor="#85A1F6" stopOpacity="0.48" />
+                <stop offset="100%" stopColor="#8B7CE0" stopOpacity="0.58" />
+              </linearGradient>
+            </defs>
             <circle
               cx="400"
               cy="400"
               r="380"
-              stroke="#8E82C4"
-              strokeOpacity="0.48"
-              strokeWidth="1.25"
+              stroke="url(#concept-b-rim-grad)"
+              strokeWidth="1.35"
               vectorEffect="non-scaling-stroke"
             />
           </svg>
