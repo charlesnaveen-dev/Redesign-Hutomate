@@ -274,7 +274,7 @@ export default function Header({ currentPath = '/', onNavigate, embedded = false
               className="header-cta"
               onClick={handleCtaClick}
             >
-              <span>Let&apos;s Talk</span>
+              <span>Discuss Your Project</span>
               <svg
                 className="header-cta-arrow"
                 width="12"
@@ -393,7 +393,7 @@ export default function Header({ currentPath = '/', onNavigate, embedded = false
               className="mobile-overlay-cta"
               onClick={handleCtaClick}
             >
-              <span>Let&apos;s Talk</span>
+              <span>Discuss Your Project</span>
               <svg
                 className="header-cta-arrow"
                 width="13"

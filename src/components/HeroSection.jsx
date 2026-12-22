@@ -1,11 +1,9 @@
 import React from 'react';
-import OrbitalAtmosphereWebGL from './OrbitalAtmosphereWebGL';
 import './HeroSection.css';
 
 export default function HeroSection({
   onNavigate,
   introControlled = false,
-  scrollProgressRef,
 }) {
   const handleActionClick = (e, href) => {
     if (
@@ -26,28 +24,28 @@ export default function HeroSection({
       className={`hero ${introControlled ? 'hero--gsap-controlled' : ''}`}
       aria-labelledby="hero-heading"
     >
-      {/* 1. Lavender-Led Atmospheric Planetary Horizon & 3D Orbital Environment */}
+      {/* 1. High-Resolution Lavender Lunar Landscape Background */}
       <div className="hero-atmosphere" aria-hidden="true">
         <div className="hero-planet-frame">
           <picture>
             <source
               type="image/avif"
-              srcSet="/images/planetary-horizon-lavender-960.avif 960w, /images/planetary-horizon-lavender.avif 1344w"
+              srcSet="/images/hero-lunar-lavender-960.avif 960w, /images/hero-lunar-lavender.avif 1536w"
               sizes="100vw"
             />
             <source
               type="image/webp"
-              srcSet="/images/planetary-horizon-lavender-960.webp 960w, /images/planetary-horizon-lavender.webp 1344w"
+              srcSet="/images/hero-lunar-lavender-960.webp 960w, /images/hero-lunar-lavender.webp 1536w"
               sizes="100vw"
             />
             <img
-              src="/images/planetary-horizon-lavender.jpg"
-              srcSet="/images/planetary-horizon-lavender-960.jpg 960w, /images/planetary-horizon-lavender.jpg 1344w"
+              src="/images/hero-lunar-lavender.jpg"
+              srcSet="/images/hero-lunar-lavender-960.jpg 960w, /images/hero-lunar-lavender.jpg 1536w"
               sizes="100vw"
               alt=""
               className="hero-planet-img"
-              width={1344}
-              height={756}
+              width={1536}
+              height={1024}
               loading="eager"
               decoding="sync"
               fetchPriority="high"
@@ -55,19 +53,8 @@ export default function HeroSection({
           </picture>
         </div>
 
-        {/* Multi-layered lavender, soft blue & subtle indigo atmospheric scattering */}
-        <div className="hero-atmo-glow hero-atmo-glow--zenith" />
-        <div className="hero-atmo-glow hero-atmo-glow--limb" />
-        <div className="hero-atmo-glow hero-atmo-glow--indigo-depth" />
-
-        {/* Real-time 3D WebGL Floating Luminous Spheres & Delicate Orbital Trails */}
-        <OrbitalAtmosphereWebGL scrollProgressRef={scrollProgressRef} />
-
-        {/* Directional lavender-alabaster mist scrim preserving left editorial contrast */}
+        {/* Subtle directional alabaster-lavender scrim preserving left typography contrast */}
         <div className="hero-readability-scrim" />
-
-        {/* Whisper-light optical film grain */}
-        <div className="hero-grain" />
       </div>
 
       {/* 2. Lower-Left Editorial Composition */}
